@@ -6,5 +6,5 @@ public interface Cargo
     
     double calcularMonto(LocalDate fechaCorte);
     
-    boolean AplicaA(LocalDate fechaCorte);
+    boolean aplicaA(LocalDate fechaCorte);
 }

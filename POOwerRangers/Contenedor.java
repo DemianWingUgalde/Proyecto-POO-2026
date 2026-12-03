@@ -50,8 +50,20 @@ public abstract class Contenedor implements Comparable, Cargo
         miConsignatario = null;
     }
     
-    public String registrarInspeccion(TipoInspeccion tipo, LocalDate fecha, ResultadoInspeccion resultado, String observaciones){
+    public void registrarInspeccion(TipoInspeccion tipo, LocalDate fecha, ResultadoInspeccion resultado, String observaciones){
         misInspecciones.add(new Inspeccion(codigo, tipo, fecha, resultado, observaciones));
+    }
+    
+    private String mostrarDatosInspeccion(TipoInspeccion tipo, LocalDate fecha, ResultadoInspeccion resultado, String observaciones){
+        String texto = "Informacion de la nueva Inspeccion\n";
+        texto += "Codigo: " + codigo + "\n";
+        texto += "Número del contenedor: " + numeroContenedor + "\n";
+        texto += "Tipo inspeccion: " + tipo.getNombre()+ "\n";
+        texto += "Fecha de inspeccion" + "\n"; //En espera
+        texto += "Resultado: " + "\n"; //EN espera
+        texto += "Observaciones: " + "\n"; // En espera
+        texto += "Costo de la inspección: " + tipo.getCosto() + "\n";
+        return texto;
     }
     
     public final void despachar(LocalDate fechaDespacho){
@@ -128,13 +140,21 @@ public abstract class Contenedor implements Comparable, Cargo
     }
     
     public String toString(){
-        String texto = "";
+        String texto = "Codigo: " + codigo + "\n";
+        texto = "Número contenedor: " + numeroContenedor;
+        texto = "Tamaño pies: " + tamanoPies; 
+        texto = "Peso bruto: " + pesoBrutoKg + "kg\n";
+        texto = "Naviera: " + naviera;
+        texto = "Descripcion: " + descripcionMercancia;
+        texto = "Fecha ingreso: " + fechaIngreso;
+        if(miConsignatario == null) texto = "Sin consignatario\n";
+        if (misInspecciones.isEmpty()) texto = "Sin inspecciones\n";
         return texto;
     }
     
     public abstract String obtenerTipo();
     
-    protected abstract String DatosEspecificos();
+    protected abstract String obtenerDatosEspecificos();
     
     protected abstract double calcularCobroDiario(double amacenajeDelDia);
     

@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.time.LocalDate;
 
 public class ContenedorCargaPeligrosa extends Contenedor
 {
@@ -8,7 +10,7 @@ public class ContenedorCargaPeligrosa extends Contenedor
     private String numeroOnu;
     
     public ContenedorCargaPeligrosa(String numero, int tamanoPies, double pesoBrutoKg, String naviera, String descripcion, LocalDate fechaIngreso, int claseImo, String numeroOnu){
-        Super(generarCodigo(), numero, tamanoPies, pesoBrutoKg,naviera, descripcion, fechaIngreso);
+        super(generarCodigo(), numero, tamanoPies, pesoBrutoKg,naviera, descripcion, fechaIngreso);
         this.claseImo = claseImo;
         this.numeroOnu = numeroOnu;
     }
@@ -23,7 +25,10 @@ public class ContenedorCargaPeligrosa extends Contenedor
     }
     
     protected String obtenerDatosEspecificos(){
-        return ""; //TODO
+        String texto = super.toString();
+        texto += "Clase IMO: " + claseImo;
+        texto += "Número ONU: " + numeroOnu;
+        return texto;
     }
     
     protected double calcularCobroDiario(double almacenajeDelDia){

@@ -77,5 +77,6 @@ public class Consignatario
     
     public String toString(){
         String texto = ""; // TODO
+        return texto;
     }
 }

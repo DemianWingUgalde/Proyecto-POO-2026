@@ -1,10 +1,11 @@
+import java.time.LocalDate;
 
 public class ValidadorEntrada
 {
-   public static final String PATRON_CORREO = "^[^@\s]+@[^@\s]+\.[^@\s]+$"; // Hay que verificar si ese es el patrón. los \ son delicados
-   public static final String PATRON_TELEFONO = "^\d{8}$";
-   public static final String PATRON_NUMERO_CONTENEDOR = "^[A-Z]{3}U\d{7}$";
-   public static final String PATRON_NUMERO_ONU = "^\d{4}$";
+   public static final String PATRON_CORREO = "^[^@\s]+@[^@\s]+\\.[^@\s]+$"; // Hay que verificar si ese es el patrón. los \ son delicados
+   public static final String PATRON_TELEFONO = "^\\d{8}$";
+   public static final String PATRON_NUMERO_CONTENEDOR = "^[A-Z]{3}U\\d{7}$";
+   public static final String PATRON_NUMERO_ONU = "^\\d{4}$";
    public static final double PESO_MAXIMO_20_PIES = 30480;
    public static final double PESO_MAXIMO_40_PIES = 32500;
    public static final double TEMPERATURA_MINIMA = -30;
@@ -75,11 +76,11 @@ public class ValidadorEntrada
        return 0; //TODO
    }
    
-   private static void(double valor, double min, double max, String campo){
+   private static void validarRango(double valor, double min, double max, String campo){
        //TODO
    }
    
-   private boolean cumplePatron(String valor, String patron){
+   private static boolean cumplePatron(String valor, String patron){
        return true; //TODO
    }
 }
